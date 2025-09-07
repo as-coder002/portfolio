@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Argha Saha — Frontend Developer</title>
+    <meta name="description"
+        content="Argha Saha — Frontend Developer skilled in HTML, CSS, Tailwind, JavaScript. Portfolio, experience, skills, education, and contact." />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Helvetica', 'Arial']
+                    },
+                    colors: {
+                        base: '#0B0F17',
+                        card: 'rgba(255,255,255,0.05)'
+                    },
+                    boxShadow: {
+                        glow: '0 0 0 1px rgba(255,255,255,0.06), 0 8px 30px rgba(2,6,23,0.45)'
+                    },
+                    backgroundImage: {
+                        grid: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 1px)'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* enable smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* float animation for avatar container */
+        header .relative svg {
+            transform-origin: center;
+            animation: avatarFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes avatarFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0.001deg);
+            }
+
+            50% {
+                transform: translateY(-5px) rotate(-0.3deg);
+            }
+        }
+
+        /* eye blink: scale Y to 0.15 briefly */
+        @keyframes blink {
+
+            0%,
+            10% {
+                transform: scaleY(1);
+                transform-origin: center center;
+            }
+
+            12%,
+            18% {
+                transform: scaleY(0.15);
+                transform-origin: center center;
+            }
+
+            20%,
+            100% {
+                transform: scaleY(1);
+                transform-origin: center center;
+            }
+        }
+
+        /* target the white ellipses (eyes) and scale them */
+        header #eyeL,
+        header #eyeR {
+            transform-origin: center center;
+            animation: blink 4.5s infinite;
+        }
+
+        /* subtle cursor dot pulse */
+        @keyframes cursorPulse {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.95;
+            }
+
+            50% {
+                transform: translateY(-4px) scale(1.2);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.95;
+            }
+        }
+
+        header #cursorDot {
+            animation: cursorPulse 2.2s infinite ease-in-out;
+        }
+
+        /* small entrance for logo on load */
+        header a.flex.items-center {
+            opacity: 0;
+            transform: translateY(-6px);
+            animation: logoEnter 0.6s forwards 0.12s ease-out;
+        }
+
+        @keyframes logoEnter {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ensure avatar stays crisp on smaller screens */
+        @media (max-width: 640px) {
+            header .relative svg {
+                width: 32px;
+                height: 32px;
+            }
+
+            header .text-xs {
+                font-size: 11px;
+            }
+        }
+
+        /* subtle animated gradient ring */
+        .ring-grad {
+            background: conic-gradient(from 180deg at 50% 50%, #22d3ee33, #a78bfa33, #22d3ee33);
+            filter: blur(30px);
+        }
+
+        .backdrop-blur-md {
+            backdrop-filter: blur(12px);
+        }
+
+        .animate-float {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-12px)
+            }
+        }
+
+        /* Add CSS for blinking cursor */
+        .cursor {
+            display: inline-block;
+            margin-left: 4px;
+            color: #22d3ee;
+            animation: blink 1s step-start infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="bg-base text-white font-sans selection:bg-white/10 selection:text-white">
+    <!-- Background grid + glow -->
+    <div class="fixed inset-0 -z-10">
+        <div class="absolute inset-0 opacity-[0.08]"
+            style="background-size: 24px 24px; background-image: radial-gradient(circle at 1px 1px, #fff 1px, transparent 1px);">
+        </div>
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[60vw] h-[60vw] ring-grad rounded-full opacity-40">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-base/70 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- Logo + Name -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <!-- Animated SVG Avatar -->
+                <div class="relative" aria-hidden="true"> <svg viewBox="0 0 120 120" width="36" height="36"
+                        class="rounded-xl shadow-glow" xmlns="http://www.w3.org/2000/svg" role="img"
+                        aria-label="Argha Saha avatar">
+                        <defs>
+                            <linearGradient id="g1" x1="0" x2="1">
+                                <stop offset="0" stop-color="#06b6d4" stop-opacity="0.95" />
+                                <stop offset="1" stop-color="#8b5cf6" stop-opacity="0.95" />
+                            </linearGradient>
+                            <filter id="fBlur" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="6" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs> <!-- Soft gradient glow circle behind avatar -->
+                        <circle cx="60" cy="60" r="48" fill="url(#g1)" opacity="0.12" filter="url(#fBlur)" />
+                        <!-- Face background -->
+                        <rect x="14" y="18" width="92" height="84" rx="18" fill="rgba(255,255,255,0.04)"
+                            stroke="rgba(255,255,255,0.06)" /> <!-- Head (rounded rectangle) -->
+                        <g transform="translate(0,2)">
+                            <rect id="head" x="26" y="28" width="68" height="56" rx="12" fill="url(#g1)" />
+                        </g> <!-- Eyes group (for blinking) -->
+                        <g id="eyes" fill="#0b0f17" transform="translate(0,0)">
+                            <ellipse id="eyeL" cx="46" cy="56" rx="6.5" ry="6.5" fill="#fff" />
+                            <ellipse id="eyeR" cx="74" cy="56" rx="6.5" ry="6.5" fill="#fff" />
+                            <circle cx="46" cy="56" r="2.2" fill="#0b0f17" />
+                            <circle cx="74" cy="56" r="2.2" fill="#0b0f17" />
+                        </g> <!-- Mouth / smile -->
+                        <path d="M46 74 Q60 82 74 74" stroke="#fff" stroke-width="2.2" fill="none"
+                            stroke-linecap="round" opacity="0.95" /> <!-- Code bracket badge (bottom-right) -->
+                        <g transform="translate(70,76)">
+                            <rect x="-6" y="-8" width="28" height="18" rx="4" fill="rgba(0,0,0,0.25)"
+                                stroke="rgba(255,255,255,0.06)" /> <text x="4" y="6" font-size="12"
+                                font-family="Inter, system-ui, Arial" fill="#fff" text-anchor="middle"
+                                dominant-baseline="middle">&lt;/&gt;</text>
+                        </g> <!-- Small animated cursor dot (top-left) -->
+                        <circle id="cursorDot" cx="36" cy="38" r="2.6" fill="#fff" opacity="0.9" />
+                        <!-- Accessible title (visually hidden fallback) -->
+                        <title>Animated avatar of Argha — coder</title>
+                    </svg>
+                </div>
+
+                <!-- Name + Subtitle -->
+                <div class="flex flex-col leading-tight">
+                    <span class="font-semibold tracking-wide text-white/90 group-hover:text-white transition">Argha
+                        Saha</span>
+                    <span class="text-xs text-white/60">Backend Developer</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-1">
+                <a href="#about" class="px-3 py-2 rounded-xl hover:bg-white/5">About</a>
+                <a href="#experience" class="px-3 py-2 rounded-xl hover:bg-white/5">Experience</a>
+                <a href="#skills" class="px-3 py-2 rounded-xl hover:bg-white/5">Skills</a>
+                <a href="#education" class="px-3 py-2 rounded-xl hover:bg-white/5">Education</a>
+                <a href="#contact" class="px-3 py-2 rounded-xl hover:bg-white/5">Contact</a>
+            </nav>
+
+            <!-- Contact button (desktop) -->
+            <a href="#contact"
+                class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 shadow-glow">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M21.75 7.5l-9.75 6L2.25 7.5m19.5 0v9a2.25 2.25 0 01-2.25 2.25H4.5A2.25 2.25 0 012.25 16.5v-9m19.5 0L12 13.5 2.25 7.5" />
+                </svg>
+                <span>Get in touch</span>
+            </a>
+
+            <!-- Hamburger button (mobile) -->
+            <button id="menu-btn"
+                class="md:hidden flex items-center p-2 rounded-lg hover:bg-white/10 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" id="menu-open" class="h-6 w-6 text-white" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" id="menu-close" class="h-6 w-6 text-white hidden" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-base/90 border-t border-white/10">
+            <nav class="flex flex-col p-4 space-y-2">
+                <a href="#about" class="px-3 py-2 rounded-xl hover:bg-white/5">About</a>
+                <a href="#experience" class="px-3 py-2 rounded-xl hover:bg-white/5">Experience</a>
+                <a href="#skills" class="px-3 py-2 rounded-xl hover:bg-white/5">Skills</a>
+                <a href="#education" class="px-3 py-2 rounded-xl hover:bg-white/5">Education</a>
+                <a href="#contact" class="px-3 py-2 rounded-xl hover:bg-white/5">Contact</a>
+                <a href="#contact"
+                    class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 shadow-glow">
+                    Get in touch
+                </a>
+            </nav>
+        </div>
+    </header>
+
+
+
+    <main id="home" class="max-w-6xl mx-auto px-6">
+        <!-- Hero -->
+        <section class="pt-20 md:pt-28 pb-12 md:pb-20 relative">
+            <!-- floating background glow -->
+            <div class="absolute -top-10 -right-6 w-40 h-40 rounded-3xl bg-cyan-500/10 blur-2xl animate-float"></div>
+
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <!-- Left text block -->
+                <div class="relative" data-aos="fade-right">
+                    <!-- Small intro -->
+                    <p class="text-sm uppercase tracking-[0.2em] text-white/70 mb-2">
+                        Hello I'm
+                    </p>
+                    <!-- Name -->
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+                        <span
+                            class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-sky-200 to-violet-300">
+                            Argha Saha
+                        </span>
+                    </h1>
+                    <!-- Description -->
+                    <p class="mt-5 text-white/75 max-w-xl leading-relaxed">
+                        Passionate <span class="font-medium text-cyan-300">Frontend Developer</span> now
+                        expanding into <span class="font-medium text-violet-300">Backend Development</span>.
+                        Currently learning the <span class="font-medium">MERN stack</span> with focus on
+                        <span class="font-medium">Node.js, Express.js, EJS, RESTful APIs</span>, and databases
+                        like <span class="font-medium">MySQL</span>.
+                        Previously worked as a Frontend Developer Intern at ARC Document Solutions,
+                        building responsive UIs with HTML, CSS/SCSS, Tailwind, and JavaScript.
+                    </p>
+
+                    <!-- Buttons -->
+                    <div class="mt-8 flex flex-wrap items-center gap-3">
+                        <a href="mailto:deeparghasaha25670@gmail.com"
+                            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-sm font-medium shadow-lg transition hover:opacity-90 hover:scale-105">
+                            📧 Email
+                        </a>
+                        <a href="tel:+917432864596"
+                            class="px-5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm font-medium hover:bg-white/20 transition">
+                            📞 Call
+                        </a>
+                        <a href="https://github.com/as-coder002" target="_blank"
+                            class="px-5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm font-medium hover:bg-gradient-to-r hover:from-gray-700 hover:to-gray-900 transition">
+                            💻 GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/argha-saha-a2ab4825b/" target="_blank"
+                            class="px-5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm font-medium hover:bg-gradient-to-r hover:from-blue-600 hover:to-cyan-600 transition">
+                            🔗 LinkedIn
+                        </a>
+                        <a href="assets/Argha_Saha.pdf"
+                            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-sm font-medium shadow-md transition hover:scale-105 hover:from-pink-400 hover:to-purple-500">
+                            📄 Download Resume
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right showcase card -->
+                <div class="relative" data-aos="fade-left">
+                    <div
+                        class="absolute -inset-6 bg-gradient-to-tr from-cyan-500/20 to-violet-500/20 blur-2xl rounded-3xl animate-float">
+                    </div>
+                    <div
+                        class="relative rounded-3xl overflow-hidden border border-white/10 bg-card p-6 shadow-glow flex flex-col items-center">
+
+                        <!-- Profile Image -->
+                        <div class="relative w-36 h-36 md:w-40 md:h-40 rounded-full mb-6">
+                            <!-- Gradient border glow -->
+                            <div
+                                class="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-500 p-1 animate-pulse">
+                                <img src="assets/profile.png" alt="Argha Saha"
+                                    class="w-full h-full object-cover rounded-full border-4 border-base shadow-lg" />
+                            </div>
+                        </div>
+
+                        <!-- Title -->
+                        <div
+                            class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-violet-400 mb-4">
+                            I Build
+                        </div>
+
+                        <!-- Typing + cursor -->
+                        <div class="text-center text-lg font-semibold relative">
+                            <span id="typewriter"
+                                class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-sky-200 to-violet-300"></span>
+                            <span class="cursor">|</span>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </section>
+
+        
+        <!-- About -->
+        <section id="about" class="py-14" data-aos="fade-up">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-1">
+                    <h2 class="text-xl font-semibold">About</h2>
+                    <p class="text-white/60 mt-1">Profile</p>
+                </div>
+                <div class="md:col-span-2 space-y-6">
+                    <!-- Summary Card -->
+                    <div class="rounded-2xl p-6 bg-card border border-white/10 shadow-glow transition-all duration-300 ease-in-out transform hover:-translate-y-2 hover:scale-105 hover:shadow-[0_4px_20px_rgba(99,210,255,0.4),0_0_10px_rgba(139,92,246,0.3)]"
+                        data-aos="fade-right" data-aos-delay="100">
+                        <h3 class="text-lg font-semibold text-white mb-3">Summary</h3>
+                        <p class="text-white/80 leading-relaxed">
+                            Detail-oriented and results-driven backend developer with hands-on experience in designing,
+                            building, and maintaining scalable and secure RESTful APIs. Proficient in server-side
+                            frameworks like Node.js and Express.js, with expertise in integrating databases such as
+                            MongoDB and MySQL. Skilled in implementing efficient data models, authentication systems,
+                            and error-handling processes to ensure robust backend performance. Passionate about solving
+                            complex problems, optimizing server logic, and continuously improving code quality through
+                            best practices and version control tools like Git. Actively working on expanding full-stack
+                            capabilities using the MERN stack while contributing to collaborative and open-source
+                            projects.
+                        </p>
+                    </div>
+
+
+                    <!-- Contact Card -->
+                    <div class="rounded-2xl p-6 bg-card border border-white/10 shadow-glow transition-all duration-300 ease-in-out transform hover:-translate-y-2 hover:scale-105 hover:shadow-[0_4px_20px_rgba(99,210,255,0.4),0_0_10px_rgba(139,92,246,0.3)]"
+                        data-aos="fade-left" data-aos-delay="200">
+                        <h3 class="text-lg font-semibold text-white mb-3">Contact</h3>
+                        <div class="text-white/80 space-y-2">
+                            <p><span class="font-medium">Email:</span> deeparghasaha25670@gmail.com</p>
+                            <p><span class="font-medium">Phone:</span> +91 74328 64596</p>
+                            <p><span class="font-medium">LinkedIn:</span> <a
+                                    href="https://www.linkedin.com/in/argha-saha-a2ab4825b/" target="_blank"
+                                    class="text-cyan-400 hover:underline">linkedin.com/in/argha-saha/</a></p>
+                            <p><span class="font-medium">GitHub:</span> <a href="https://github.com/as-coder002"
+                                    target="_blank" class="text-cyan-400 hover:underline">github.com/as-coder002</a></p>
+                        </div>
+                        <a href="assets/Argha_Saha.pdf" download
+                            class="mt-4 inline-block px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-sm font-medium text-white shadow-md hover:shadow-[0_4px_20px_rgba(99,210,255,0.6),0_0_10px_rgba(139,92,246,0.5)] hover:scale-105 transition-all duration-300 ease-in-out">
+                            📄 Download Resume
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Experience -->
+        <section id="experience" class="py-14" data-aos="fade-up">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-1" data-aos="fade-right" data-aos-delay="100">
+                    <h2 class="text-xl font-semibold">Experience</h2>
+                    <p class="text-white/60 mt-1">Recent role</p>
+                </div>
+                <div class="md:col-span-2 space-y-6">
+                    <article
+                        class="rounded-2xl p-6 bg-card border border-white/10 shadow-glow transition-all duration-300 ease-in-out transform hover:-translate-y-2 hover:scale-105 hover:shadow-[0_0_15px_rgba(6,182,212,0.4),0_0_25px_rgba(139,92,246,0.3)]">
+                        <div class="flex flex-wrap items-baseline gap-x-3">
+                            <h3 class="text-lg font-semibold">Frontend Developer Intern — ARC Document Solutions</h3>
+                            <span class="text-sm text-white/60">Kolkata, India</span>
+                            <span class="ml-auto text-sm text-white/70">Jun 2024 – Feb 2025</span>
+                        </div>
+                        <ul class="mt-4 space-y-2 text-white/80 leading-relaxed list-disc list-inside">
+                            <li>Built a fully responsive website with HTML, CSS/SCSS, Tailwind, and JavaScript, ensuring
+                                cross‑device compatibility and modern UI/UX.</li>
+                            <li>Contributed to <span class="font-medium">ARC Facilities Live</span> with React and MUI
+                                components to improve consistency and experience.</li>
+                            <li>Used Git and Bitbucket daily for version control, code reviews, and collaboration.</li>
+                            <li>Developed marketing email templates (HTML table + inline CSS) optimized for
+                                responsiveness across clients.</li>
+                        </ul>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="py-14" data-aos="fade-up">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-1" data-aos="fade-right" data-aos-delay="100">
+                    <h2 class="text-xl font-semibold">Skills</h2>
+                    <p class="text-white/60 mt-1">Core & tools</p>
+                </div>
+                <div class="md:col-span-2">
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Frontend Card -->
+                        <div data-aos="fade-up" data-aos-delay="150">
+                            <div
+                                class="h-full rounded-2xl p-5 bg-card border border-white/10 shadow-glow flex flex-col transition-all duration-300 ease-in-out transform hover:-translate-y-2 hover:scale-105 hover:shadow-[0_4px_20px_rgba(99,210,255,0.4),0_0_10px_rgba(139,92,246,0.3)]">
+                                <h4 class="font-semibold mb-3">Frontend</h4>
+                                <ul class="space-y-1 text-white/80 flex-grow">
+                                    <li>HTML5, CSS3, SCSS</li>
+                                    <li>Tailwind CSS</li>
+                                    <li>JavaScript (ES6+)</li>
+                                    <li>React.js (learning)</li>
+                                    <li>MUI</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Backend Card -->
+                        <div data-aos="fade-up" data-aos-delay="200">
+                            <div
+                                class="h-full rounded-2xl p-5 bg-card border border-white/10 shadow-glow flex flex-col transition-all duration-300 ease-in-out transform hover:-translate-y-2 hover:scale-105 hover:shadow-[0_4px_20px_rgba(99,210,255,0.4),0_0_10px_rgba(139,92,246,0.3)]">
+                                <h4 class="font-semibold mb-3">Backend</h4>
+                                <ul class="space-y-1 text-white/80 flex-grow">
+                                    <li>Node.js, Express.js</li>
+                                    <li>RESTful APIs, EJS</li>
+                                    <li>Databases: MongoDB, MySQL (learning)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tools Card -->
+                        <div data-aos="fade-up" data-aos-delay="250">
+                            <div
+                                class="h-full rounded-2xl p-5 bg-card border border-white/10 shadow-glow flex flex-col transition-all duration-300 ease-in-out transform hover:-translate-y-2 hover:scale-105 hover:shadow-[0_4px_20px_rgba(99,210,255,0.4),0_0_10px_rgba(139,92,246,0.3)]">
+                                <h4 class="font-semibold mb-3">Tools</h4>
+                                <ul class="space-y-1 text-white/80 flex-grow">
+                                    <li>Git, GitHub, Bitbucket</li>
+                                    <li>AI tools: ChatGPT, Gemini, Claude</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education" class="py-14" data-aos="fade-up">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-1" data-aos="fade-right" data-aos-delay="100">
+                    <h2 class="text-xl font-semibold">Education</h2>
+                    <p class="text-white/60 mt-1">Academic background</p>
+                </div>
+                <div class="md:col-span-2 space-y-6">
+                    <!-- MCA Card -->
+                    <div class="rounded-2xl p-6 bg-card border border-white/10 shadow-glow transition-all duration-300 ease-in-out hover:shadow-[0_4px_20px_rgba(99,210,255,0.4),0_0_10px_rgba(139,92,246,0.3)]"
+                        data-aos="fade-up" data-aos-delay="150">
+                        <div class="flex flex-wrap items-baseline gap-2">
+                            <h3 class="font-semibold">MCA — Techno India University</h3>
+                            <span class="text-white/60">Kolkata, India</span>
+                            <span class="ml-auto text-white/70">Sep 2024 – Sep 2026 (Ongoing)</span>
+                        </div>
+                    </div>
+
+                    <!-- BCA Card -->
+                    <div class="rounded-2xl p-6 bg-card border border-white/10 shadow-glow transition-all duration-300 ease-in-out hover:shadow-[0_4px_20px_rgba(99,210,255,0.4),0_0_10px_rgba(139,92,246,0.3)]"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex flex-wrap items-baseline gap-2">
+                            <h3 class="font-semibold">BCA — Techno India University</h3>
+                            <span class="text-white/60">Kolkata, India</span>
+                            <span class="ml-auto text-white/70">Sep 2021 – Aug 2024 • CGPA: 8.59</span>
+                        </div>
+                        <p class="mt-2 text-white/80">Built a strong foundation in CS, programming, and web development.
+                        </p>
+                    </div>
+
+                    <!-- Higher Secondary & Secondary Cards -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="rounded-2xl p-6 bg-card border border-white/10 shadow-glow transition-all duration-300 ease-in-out hover:shadow-[0_4px_20px_rgba(99,210,255,0.4),0_0_10px_rgba(139,92,246,0.3)]"
+                            data-aos="fade-up" data-aos-delay="250">
+                            <h3 class="font-semibold">Higher Secondary (WBCHSE)</h3>
+                            <p class="text-white/70">Banipur Baniniketan High School • May 2019 • 70%</p>
+                        </div>
+                        <div class="rounded-2xl p-6 bg-card border border-white/10 shadow-glow transition-all duration-300 ease-in-out hover:shadow-[0_4px_20px_rgba(99,210,255,0.4),0_0_10px_rgba(139,92,246,0.3)]"
+                            data-aos="fade-up" data-aos-delay="300">
+                            <h3 class="font-semibold">Secondary (WBBSE)</h3>
+                            <p class="text-white/70">Banipur Baniniketan High School • May 2017 • 67%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact -->
+        <section id="contact" class="py-16" data-aos="fade-up">
+            <div class="max-w-6xl mx-auto px-6">
+                <!-- Section heading -->
+                <div class="grid md:grid-cols-3 gap-8 mb-10 items-center">
+                    <div class="md:col-span-1 flex items-center gap-3">
+                        <!-- Icon -->
+                        <div
+                            class="w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-r from-cyan-500/30 to-violet-500/30 border border-white/10 shadow-glow">
+                            <!-- Heroicon (Envelope) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-cyan-300" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21.75 7.5l-9.75 6-9.75-6m19.5 0v9a2.25 2.25 0 01-2.25 2.25H4.5A2.25 2.25 0 012.25 16.5v-9m19.5 0L12 13.5 2.25 7.5" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-semibold">Contact</h2>
+                            <p class="text-white/60 text-sm">Let’s build something</p>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <p class="text-white/80 max-w-2xl">
+                            Feel free to reach out via the form or through my direct contact details.
+                            I’m always open to opportunities in full-stack development and collaborations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Content -->
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <!-- Contact Form -->
+                    <div data-aos="fade-right" data-aos-delay="100">
+                        <div
+                            class="rounded-2xl p-6 bg-card border border-white/10 shadow-glow transform transition duration-300 hover:scale-105 hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(56,189,248,0.6),0_0_40px_rgba(139,92,246,0.5)]">
+                            <form id="contact-form" action="https://formspree.io/f/xovnylrr" method="POST"
+                                class="space-y-4">
+                                <div>
+                                    <label class="block text-sm text-white/60 mb-1">Your Name</label>
+                                    <input type="text" name="name" placeholder="Enter your name" required
+                                        class="w-full p-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-white/60 mb-1">Email</label>
+                                    <input type="email" name="email" placeholder="Enter your email" required
+                                        class="w-full p-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-white/60 mb-1">Message</label>
+                                    <textarea name="message" rows="4" placeholder="Write your message" required
+                                        class="w-full p-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition"></textarea>
+                                </div>
+                                <button type="submit"
+                                    class="w-full px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-medium shadow-lg hover:from-cyan-400 hover:to-violet-500 transition-all duration-300 ease-in-out">
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Reach Me Info -->
+                    <div data-aos="fade-left" data-aos-delay="200">
+                        <div
+                            class="rounded-2xl p-6 bg-card border border-white/10 shadow-glow transform transition duration-300 hover:scale-105 hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(56,189,248,0.6),0_0_40px_rgba(139,92,246,0.5)]">
+                            <h3 class="text-lg font-semibold text-white mb-4">Reach me</h3>
+                            <p class="text-white/80 mb-4">
+                                I’m available for backend and full-stack internships and junior roles.
+                                You can also reach me on LinkedIn or GitHub.
+                            </p>
+                            <div class="space-y-3">
+                                <div>
+                                    <h4 class="text-sm font-medium text-white/60">LinkedIn</h4>
+                                    <a href="https://www.linkedin.com/in/argha-saha-a2ab4825b/" target="_blank"
+                                        class="text-cyan-400 hover:underline text-sm">linkedin.com/in/argha-saha/</a>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-medium text-white/60">GitHub</h4>
+                                    <a href="https://github.com/as-coder002" target="_blank"
+                                        class="text-cyan-400 hover:underline text-sm">github.com/as-coder002</a>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-medium text-white/60">Email</h4>
+                                    <p class="text-white/80 text-sm">deeparghasaha25670@gmail.com</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-medium text-white/60">Phone</h4>
+                                    <p class="text-white/80 text-sm">+91 74328 64596</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="border-t border-white/10 py-10">
+        <div
+            class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/60">
+            <div>© <span id="year"></span> Argha Saha. All rights reserved.</div>
+            <div class="flex items-center gap-3">
+                <!-- <span class="hidden sm:inline">Built with HTML & Tailwind</span> -->
+                <span class="hidden sm:inline">
+                    🚀 Crafted with <span class="text-cyan-400 font-medium">HTML</span> &
+                    <span class="text-violet-400 font-medium">Tailwind CSS</span>
+                </span>
+                <span class="h-1 w-1 rounded-full bg-white/30"></span>
+                <a href="#home" class="hover:text-white">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Section er code -->
+
+    <!-- Toast Message -->
+    <div id="toast" class="fixed bottom-6 right-6 hidden px-5 py-3 rounded-xl text-sm font-medium shadow-lg z-50">
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true });
+    </script>
+
+    <!-- Script for mobile menu toggle -->
+    <script>
+        const menuBtn = document.getElementById("menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuOpen = document.getElementById("menu-open");
+        const menuClose = document.getElementById("menu-close");
+
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+            menuOpen.classList.toggle("hidden");
+            menuClose.classList.toggle("hidden");
+        });
+    </script>
+
+    <!-- toast meassage -->
+    <script>
+        const form = document.getElementById("contact-form");
+        const toast = document.getElementById("toast");
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const action = this.action;
+
+            try {
+                const response = await fetch(action, {
+                    method: "POST",
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    showToast("✅ Message sent successfully!", "bg-green-600 text-white");
+                    form.reset();
+                } else {
+                    showToast("❌ Something went wrong. Try again!", "bg-red-600 text-white");
+                }
+            } catch (error) {
+                showToast("⚠️ Network error. Please try later.", "bg-yellow-600 text-white");
+            }
+        });
+
+        function showToast(message, classes) {
+            toast.textContent = message;
+            toast.className = `fixed bottom-6 right-6 px-5 py-3 rounded-xl text-sm font-medium shadow-lg ${classes}`;
+            toast.classList.remove("hidden");
+
+            setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 4000);
+        }
+    </script>
+
+    <!-- Small enhancements: active section + year -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear()
+
+        const links = Array.from(document.querySelectorAll('header nav a'))
+        const sections = links.map(a => document.querySelector(a.getAttribute('href')))
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const idx = sections.indexOf(entry.target)
+                if (idx >= 0) {
+                    links[idx].classList.toggle('bg-white/10', entry.isIntersecting)
+                }
+            })
+        }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 })
+        sections.forEach(sec => sec && observer.observe(sec))
+    </script>
+
+    <!-- Script for type + erase -->
+    <script>
+        const lines = [
+            "⚡ RESTful APIs with secure endpoints",
+            "⚡ Server-side business logic & apps",
+            "⚡ Node.js & Express.js powered servers",
+            "⚡ EJS templates for dynamic views",
+            "⚡ Databases with MongoDB & MySQL",
+            "⚡ Full-stack dynamic web solutions"
+        ];
+
+        let lineIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        const typewriterEl = document.getElementById("typewriter");
+        const typingSpeed = 60;   // speed of typing
+        const erasingSpeed = 40;  // speed of deleting
+        const delayAfterLine = 1200; // wait before erasing
+
+        function typeEffect() {
+            const currentLine = lines[lineIndex];
+
+            if (!isDeleting && charIndex <= currentLine.length) {
+                // typing
+                typewriterEl.textContent = currentLine.substring(0, charIndex);
+                charIndex++;
+                setTimeout(typeEffect, typingSpeed);
+            }
+            else if (isDeleting && charIndex >= 0) {
+                // erasing
+                typewriterEl.textContent = currentLine.substring(0, charIndex);
+                charIndex--;
+                setTimeout(typeEffect, erasingSpeed);
+            }
+            else {
+                // Switch state
+                if (!isDeleting) {
+                    isDeleting = true;
+                    setTimeout(typeEffect, delayAfterLine);
+                } else {
+                    isDeleting = false;
+                    lineIndex = (lineIndex + 1) % lines.length;
+                    setTimeout(typeEffect, typingSpeed);
+                }
+            }
+        }
+
+        typeEffect();
+    </script>
+</body>
+
+</html>
